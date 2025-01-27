@@ -1,0 +1,46 @@
+@model List<Book>
+
+@foreach (var book in Model)
+{
+    <tr data-toggle="collapse" data-target="#bookDetails_@book.Index" class="clickable-row">
+        <td>@book.Index</td>
+        <td>@Html.DisplayFor(modelItem => book.ISBN)</td>
+        <td>@Html.DisplayFor(modelItem => book.Title)</td>
+        <td>@Html.DisplayFor(modelItem => book.Author)</td>
+        <td>@Html.DisplayFor(modelItem => book.Publisher)</td>
+    </tr>
+    <tr class="collapse" id="bookDetails_@book.Index">
+        <td colspan="5">
+            <div class="card card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <img src="@book.Cover" class="img-thumbnail" alt="Book Cover">
+                        <div class="text-center mt-2">
+                            <span class="badge badge-primary">Likes: @book.Likes</span>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <h5>@book.Title</h5>
+                        <p><strong>Author:</strong> @book.Author</p>
+                        <p><strong>Publisher:</strong> @book.Publisher</p>
+                        <p><strong>Year:</strong> @book.Year</p>
+
+                        <hr>
+
+                        <h5>Reviews</h5>
+                        <ul>
+                            <li>We need to navigate the redundant ASCII alarm! - Jack Smith, Hyatt Inc</li>
+                            <li>You can't navigate the port without parsing the virtual Al card! - Mary J.
+                                Lapidus, Hyatt Inc</li>
+                            <li>Andy shoes are designed to keeping in mind durability as well as trends, the
+                                most stylish range of shoes & sandals. - Elison D. Joel, Lang - Hahn</li>
+                            <li>Bene spoliatio comparo doloremque. - Lake Antonina, Borer - Becker</li>
+                            <li>Argumentum uredo sollicito caelestis nemo vinculum doloremque voveo solvo. Quis
+                                color cohibeo villa adfectus defendo. - Torp Way, Abernathy and Sons</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </td>
+    </tr>
+}
