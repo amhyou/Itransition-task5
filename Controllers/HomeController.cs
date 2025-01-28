@@ -28,11 +28,15 @@ public class HomeController : Controller
     {
         if (_isbns.Count == 0)
         {
-            ReadBookDataFromCsv("CsvData/books.csv", 200000);
+            var csvDataDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            var booksPath = Path.Combine(csvDataDirectory, "CsvData", "books.csv");
+            ReadBookDataFromCsv(booksPath, 200000);
         }
         if (_reviewsList.Count == 0)
         {
-            ReadReviewDataFromCsv("CsvData/reviews.csv", 45000);
+            var csvDataDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            var reviewsPath = Path.Combine(csvDataDirectory, "CsvData", "reviews.csv");
+            ReadReviewDataFromCsv(reviewsPath, 45000);
         }
     }
 

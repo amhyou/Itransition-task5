@@ -10,4 +10,8 @@
     <PackageReference Include="Bogus" Version="35.6.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="CsvData\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
