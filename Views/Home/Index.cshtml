@@ -44,7 +44,7 @@
 
 <div class="container">
     <div class="row mb-3">
-        <div class="col-md-2">
+        <div class="col-md-3">
             <label for="language">Language:</label>
             <select id="language" class="form-control">
                 <option value="en" selected="@(ViewBag.language == "en")">English (US)</option>
@@ -52,7 +52,7 @@
                 <option value="por" selected="@(ViewBag.language == "por")">Portuguese (POR)</option>
             </select>
         </div>
-        <div class="col-md-2">
+        <div class="col-md-3">
             <label for="seed">Seed:</label>
             <div class="input-group">
                 <input type="number" id="seed" class="form-control" value="@ViewBag.initialSeed">
@@ -63,11 +63,11 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <label for="likes">Likes:</label>
-            <input type="range" min="0" max="5" step="0.1" value="@ViewBag.initialLikes" class="like-range" id="likes">
+        <div class="col-md-3">
+            <label for="likes" id="likesTitle">Likes: @ViewBag.initialLikes</label>
+            <input type="range" min="0" max="10" step="0.1" value="@ViewBag.initialLikes" class="like-range" id="likes">
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <label for="review">Review:</label>
             <div class="input-group">
                 <input type="number" id="review" class="form-control review-input" value="@ViewBag.initialReviews"
@@ -161,6 +161,7 @@
 
     $("#likes").on('input', async function () {
         console.log("likes change: " + $(this).val());
+        $("#likesTitle").text(`Likes: ${$(this).val()}`);
         currentPage = 1;
         $("#book-container").empty();
         await loadBooks({ likes: $(this).val() });
