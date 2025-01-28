@@ -29,14 +29,10 @@
 
                         <h5>Reviews</h5>
                         <ul>
-                            <li>We need to navigate the redundant ASCII alarm! - Jack Smith, Hyatt Inc</li>
-                            <li>You can't navigate the port without parsing the virtual Al card! - Mary J.
-                                Lapidus, Hyatt Inc</li>
-                            <li>Andy shoes are designed to keeping in mind durability as well as trends, the
-                                most stylish range of shoes & sandals. - Elison D. Joel, Lang - Hahn</li>
-                            <li>Bene spoliatio comparo doloremque. - Lake Antonina, Borer - Becker</li>
-                            <li>Argumentum uredo sollicito caelestis nemo vinculum doloremque voveo solvo. Quis
-                                color cohibeo villa adfectus defendo. - Torp Way, Abernathy and Sons</li>
+                            @foreach (var review in book.Reviews!)
+                            {
+                                <li>@review</li>
+                            }
                         </ul>
                     </div>
                 </div>

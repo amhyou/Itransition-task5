@@ -48,8 +48,8 @@
             <label for="language">Language:</label>
             <select id="language" class="form-control">
                 <option value="en">English (US)</option>
-                <option value="es">Spanish</option>
-                <option value="fr">French</option>
+                <option value="it">Italian (IT)</option>
+                <option value="por">Portuguese (POR)</option>
             </select>
         </div>
         <div class="col-md-2">
@@ -110,7 +110,7 @@
 
     // Random Seed Generation
     document.getElementById('generateSeed').addEventListener('click', function () {
-        let baseSeed = Math.floor(Math.random() * 1000000);
+        const baseSeed = Math.floor(Math.random() * 1000000);
         currentPage = 1;
         document.getElementById('seed').value = baseSeed;
         $("#book-container").empty();
@@ -126,11 +126,11 @@
         document.getElementById('review').stepUp();
     });
 
-    function loadBooks({ seed = null, likes = null, reviews = null } = {}) {
+    function loadBooks({ seed = null, likes = null, reviews = null, language = null } = {}) {
         $.ajax({
             url: '@Url.Action("GetBooks")',
             type: 'POST',
-            data: { page: currentPage, seed: seed, likes: likes, reviews: reviews },
+            data: { page: currentPage, seed: seed, likes: likes, reviews: reviews, language: language },
             success: function (response) {
                 $("#book-container").append(response);
             },
@@ -153,24 +153,31 @@
 
 
     $("#seed").on('change input', function () {
-        console.log($(this).val());
+        console.log("seed change: " + $(this).val());
         currentPage = 1;
         $("#book-container").empty();
         loadBooks({ seed: $(this).val() });
     });
 
     $("#likes").on('input', function () {
-        console.log($(this).val());
+        console.log("likes change: " + $(this).val());
         currentPage = 1;
         $("#book-container").empty();
         loadBooks({ likes: $(this).val() });
     });
 
     $("#review").on('input', function () {
-        console.log($(this).val());
+        console.log("review change: " + $(this).val());
         currentPage = 1;
         $("#book-container").empty();
         loadBooks({ reviews: $(this).val() });
+    });
+
+    $("#language").on('change', function () {
+        console.log("review change: " + $(this).val());
+        currentPage = 1;
+        $("#book-container").empty();
+        loadBooks({ language: $(this).val() });
     });
 
 </script>

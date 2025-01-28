@@ -9,7 +9,7 @@ public class Book
     public string? Cover { get; set; }
     public int Likes { get; set; }
     public int Year { get; set; }
-
     public int Index { get; set; }
+    public List<string>? Reviews { get; set; }
 }
 
