@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 using task5.Models;
 using Bogus;
 
@@ -196,5 +197,11 @@ public class HomeController : Controller
             reviews.Add(f.Lorem.Sentence(8));
         }
         return reviews;
+    }
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }

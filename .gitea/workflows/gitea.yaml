@@ -1,0 +1,45 @@
+name: Build Docker Image
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: [ubuntu-latest]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Fetch current tags
+        id: get_tags
+        run: |
+          tags=$(curl -s https://registry.amhyou.com/v2/task5/tags/list | jq -r '.tags[]')
+          echo "Current tags: $tags"
+          if [ -z "$tags" ]; then
+            echo "0.0.1" > new_tag.txt
+          else
+            latest_tag=$(echo "$tags" | sort -V | tail -n 1)
+            echo "Latest tag: $latest_tag"
+            major=$(echo $latest_tag | cut -d. -f1)
+            minor=$(echo $latest_tag | cut -d. -f2)
+            patch=$(echo $latest_tag | cut -d. -f3)
+            new_patch=$((patch + 1))
+            new_tag="$major.$minor.$new_patch"
+            echo "$new_tag" > new_tag.txt
+          fi
+          echo "New tag: $(cat new_tag.txt)"
+
+      - name: Build Docker image
+        run: |
+          new_tag=$(cat new_tag.txt)
+          docker build -t registry.amhyou.com/task5:$new_tag .
+
+      - name: Push Docker image
+        run: |
+          new_tag=$(cat new_tag.txt)
+          docker push registry.amhyou.com/task5:$new_tag
