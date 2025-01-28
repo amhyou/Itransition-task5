@@ -1,17 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
 using task5.Models;
-using System.Globalization;
 using Bogus;
 
 namespace task5.Controllers;
 
 public class HomeController : Controller
 {
-    private static int _initialSeedNumber = new Random().Next();
+    private static int _initialSeedNumber = 0;
     private static int _seedNumber;
     private static string _language = "en";
-    private static double _likes = new Random().Next(1, 5);
-    private static double _reviews = new Random().Next(1, 5);
+    private static double _likes = 2;
+    private static double _reviews = 2;
 
     private static readonly int _initialPageSize = 20;
     private static readonly int _subsequentPageSize = 10;
@@ -28,11 +27,11 @@ public class HomeController : Controller
     {
         if (_isbns.Count == 0)
         {
-            ReadBookDataFromCsv("books.csv", 100000);
+            ReadBookDataFromCsv("CsvData/books.csv", 200000);
         }
         if (_reviewsList.Count == 0)
         {
-            ReadReviewDataFromCsv("reviews.csv", 45000);
+            ReadReviewDataFromCsv("CsvData/reviews.csv", 45000);
         }
     }
 
@@ -81,9 +80,10 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        ViewBag.initialSeed = _seedNumber;
+        ViewBag.initialSeed = _initialSeedNumber;
         ViewBag.initialLikes = _likes;
         ViewBag.initialReviews = _reviews;
+        ViewBag.language = _language;
         return View();
     }
 
@@ -98,12 +98,16 @@ public class HomeController : Controller
             _initialSeedNumber = seed.Value;
             _seedNumber = seed.Value;
         }
+        else if (language != null && _language != language)
+        {
+            _seedNumber = _initialSeedNumber;
+            _language = language;
+        }
         else if (page == 1)
         {
             _seedNumber = _initialSeedNumber;
         }
 
-        _language = language != null ? language : _language;
         _likes = likes.HasValue ? likes.Value : _likes;
         _reviews = reviews.HasValue ? reviews.Value : _reviews;
 

@@ -47,9 +47,9 @@
         <div class="col-md-2">
             <label for="language">Language:</label>
             <select id="language" class="form-control">
-                <option value="en">English (US)</option>
-                <option value="it">Italian (IT)</option>
-                <option value="por">Portuguese (POR)</option>
+                <option value="en" selected="@(ViewBag.language == "en")">English (US)</option>
+                <option value="it" selected="@(ViewBag.language == "it")">Italian (IT)</option>
+                <option value="por" selected="@(ViewBag.language == "por")">Portuguese (POR)</option>
             </select>
         </div>
         <div class="col-md-2">
@@ -126,7 +126,7 @@
         document.getElementById('review').stepUp();
     });
 
-    function loadBooks({ seed = null, likes = null, reviews = null, language = null } = {}) {
+    async function loadBooks({ seed = null, likes = null, reviews = null, language = null } = {}) {
         $.ajax({
             url: '@Url.Action("GetBooks")',
             type: 'POST',
@@ -144,40 +144,40 @@
     loadBooks();
 
     // Load more on scroll
-    $(window).scroll(function () {
-        if ($(window).scrollTop() + $(window).height() >= $(document).height() - 20) {
+    $(window).scroll(async function () {
+        if ($(window).scrollTop() + $(window).height() >= $(document).height() - 5) {
             currentPage++;
-            loadBooks();
+            await loadBooks();
         }
     });
 
 
-    $("#seed").on('change input', function () {
+    $("#seed").on('change input', async function () {
         console.log("seed change: " + $(this).val());
         currentPage = 1;
         $("#book-container").empty();
-        loadBooks({ seed: $(this).val() });
+        await loadBooks({ seed: $(this).val() });
     });
 
-    $("#likes").on('input', function () {
+    $("#likes").on('input', async function () {
         console.log("likes change: " + $(this).val());
         currentPage = 1;
         $("#book-container").empty();
-        loadBooks({ likes: $(this).val() });
+        await loadBooks({ likes: $(this).val() });
     });
 
-    $("#review").on('input', function () {
+    $("#review").on('input', async function () {
         console.log("review change: " + $(this).val());
         currentPage = 1;
         $("#book-container").empty();
-        loadBooks({ reviews: $(this).val() });
+        await loadBooks({ reviews: $(this).val() });
     });
 
-    $("#language").on('change', function () {
+    $("#language").on('change', async function () {
         console.log("review change: " + $(this).val());
         currentPage = 1;
         $("#book-container").empty();
-        loadBooks({ language: $(this).val() });
+        await loadBooks({ language: $(this).val() });
     });
 
 </script>
